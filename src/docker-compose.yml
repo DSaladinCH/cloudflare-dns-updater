@@ -1,0 +1,23 @@
+services:
+    cloudflare-dns-updater:
+        image: ghcr.io/dsaladinch/cloudflare-dns-updater:latest
+        container_name: cloudflare-dns-updater
+        restart: unless-stopped
+        environment:
+            - Token=
+            # Zone IDs or zone names, comma-separated...
+            - ZoneIdentifiers=example.com
+            # ...or one per variable (both styles can be combined):
+            # - ZoneIdentifiers__0=example.com
+            # - ZoneIdentifiers__1=example.org
+            # Optional but recommended: only update these records (same two styles)
+            - RecordNames=home.example.com
+            # Optional: check interval (default 00:05:00)
+            # - Period=00:05:00
+            # Optional: ordered IP sources, later ones are fallbacks (default cloudflare,icanhazip)
+            # - IpSources=cloudflare,icanhazip
+        logging:
+            driver: "json-file"
+            options:
+                max-size: "10m"
+                max-file: "3"
