@@ -5,10 +5,9 @@ WORKDIR /app
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["CloudflareDNSUpdater/CloudflareDNSUpdater.csproj", "CloudflareDNSUpdater/"]
-RUN dotnet restore "./CloudflareDNSUpdater/CloudflareDNSUpdater.csproj"
+COPY ["CloudflareDNSUpdater.csproj", "./"]
+RUN dotnet restore "./CloudflareDNSUpdater.csproj"
 COPY . .
-WORKDIR "/src/CloudflareDNSUpdater"
 RUN dotnet build "./CloudflareDNSUpdater.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
